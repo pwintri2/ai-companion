@@ -1,206 +1,192 @@
-# AI Companion
+<p align="center">
+  <img src="assets/ai-companion-hero.png" alt="AI Companion — a friendly virtual character in a glowing digital workspace" width="100%">
+</p>
 
-![AI Companion Banner](assets/banner.svg)
+<h1 align="center">AI Companion ✨</h1>
 
-A cross-platform AI companion with a **fluent Live2D anime avatar** that responds to voice and text commands.
+<p align="center">
+  A cheerful desktop companion with an expressive Live2D avatar, voice and text interaction,
+  and your choice of local or cloud AI.
+</p>
 
-Runs on **macOS** and **Pop!_OS Linux** (and other Linux distributions) as a desktop app using Python + pywebview.
+<p align="center">
+  <a href="https://philip-wintrip.nl/WintripSuite"><strong>Visit WintripSuite →</strong></a>
+  ·
+  <a href="https://github.com/pwintri2/ai-companion">View on GitHub</a>
+</p>
 
-![stack](https://img.shields.io/badge/stack-Python%20%7C%20Flask%20%7C%20Live2D%20Cubism%204%20%7C%20PixiJS%20%7C%20Web%20Speech%20API-blue)
+<p align="center">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white">
+  <img alt="Live2D Cubism 4" src="https://img.shields.io/badge/Live2D-Cubism%204-FF6685">
+  <img alt="Flask" src="https://img.shields.io/badge/Flask-local%20backend-000000?logo=flask&logoColor=white">
+  <img alt="Desktop app" src="https://img.shields.io/badge/Desktop-pywebview-6C63FF">
+</p>
 
-## What it does
+## Meet your companion
 
-- Displays a real **Live2D Cubism 4** anime character (Haru sample model) with:
-  - Full-body view
-  - Idle motion loop
-  - Physics-driven hair and clothing
-  - Mouse/camera tracking
-  - Eye blinking
-  - Facial expressions (listening, thinking, speaking, idle)
-  - Lip-sync to spoken replies
-- **Does what you say** — built-in commands for avatar actions:
-  - `wave`, `hello`
-  - `jump`
-  - `dance`
-  - `look left/right/up/down`
-  - `smile`, `be happy`, `be sad`, `surprised`, `angry`, `sleepy`
-  - `time`, `date`, `joke`
-- Listens to voice commands via the Web Speech API.
-- Speaks replies via browser text-to-speech.
-- Connects to **Ollama (local)** or cloud AI with an API key:
-  - OpenAI
-  - Anthropic Claude
-  - Google Gemini
-  - Any OpenAI-compatible endpoint
-- Optional **photo background / 2D companion** upload.
-- Runs in a native desktop window.
+AI Companion brings the Live2D Haru character to your desktop in a native
+pywebview window. Type a message, hold the microphone button to talk, ask the
+avatar to perform an action, or connect an AI backend for open-ended
+conversations.
+
+It can wave, jump, dance, change expression, follow your cursor, tell a joke,
+and occasionally send a tiny heart your way. 💜
+
+### Highlights
+
+- Expressive Live2D animation with idle motion, physics, blinking, cursor/touch
+  tracking, facial expressions, and approximate lip-sync
+- Voice input through the Web Speech API and spoken replies through
+  text-to-speech
+- Built-in actions including waving, jumping, dancing, looking around, and
+  changing expression
+- Local AI through [Ollama](https://ollama.com), plus OpenAI, Anthropic,
+  Gemini, and OpenAI-compatible endpoints
+- Demo mode that works without an API key
+- Optional photo background or simple 2D photo companion
+- Resizable desktop window with an always-on-top option
 
 ## Quick start
 
-```bash
+### macOS and Linux
+
+~~~bash
+git clone https://github.com/pwintri2/ai-companion.git
 cd ai-companion
 ./run.sh
-```
+~~~
 
-On first run this creates a Python virtual environment, installs dependencies, and opens the companion window.
+The launcher creates a virtual environment when needed, installs the Python
+dependencies, and opens the companion.
 
-## Requirements
+### Windows
 
-- Python 3.10+
-- (Optional) [Ollama](https://ollama.com) for local AI, **or** an API key for OpenAI/Anthropic/Gemini
+A Windows launcher is included:
 
-### macOS
+~~~bat
+git clone https://github.com/pwintri2/ai-companion.git
+cd ai-companion
+run.bat
+~~~
 
-No extra steps are needed beyond Python 3.
+### Linux system packages
 
-### Pop!_OS / Ubuntu / Debian
+On Ubuntu, Pop!_OS, or Debian, pywebview may need WebKit and GTK:
 
-Install the system WebKit/GTK libraries that pywebview needs:
-
-```bash
+~~~bash
 sudo apt update
-sudo apt install -y python3-venv python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1 libwebkit2gtk-4.1-0
-```
+sudo apt install -y \
+  python3-venv python3-gi python3-gi-cairo \
+  gir1.2-gtk-3.0 gir1.2-webkit2-4.1 \
+  libwebkit2gtk-4.1-0
+~~~
 
-Then run:
+## Connect an AI
 
-```bash
-./run.sh
-```
+Open **Settings** inside the app and select a backend.
 
-## Using a real AI
+### Ollama — local and private
 
-Open the companion's **Settings** panel.
+1. [Install Ollama](https://ollama.com/download).
+2. Pull a model, for example:
 
-### Ollama (local, free)
-
-1. Install Ollama: https://ollama.com/download
-2. Pull a model:
-
-   ```bash
+   ~~~bash
    ollama pull llama3.2:3b
-   ```
+   ~~~
 
-3. In Settings choose **Ollama (local)** and make sure the URL is `http://localhost:11434`.
+3. Select **Ollama (local)** and enter:
 
-### OpenAI / Anthropic / Gemini
+   - URL: <code>http://localhost:11434</code>
+   - Model: <code>llama3.2:3b</code>
 
-1. Choose the provider in Settings.
-2. Paste your API key.
-3. Pick a model, e.g.:
-   - OpenAI: `gpt-4o-mini`
-   - Anthropic: `claude-3-haiku-20240307`
-   - Gemini: `gemini-1.5-flash`
+### Cloud providers
 
-### OpenAI-compatible endpoint
+Select **OpenAI**, **Anthropic Claude**, or **Google Gemini**, then enter your
+API key and a model ID supported by that provider.
 
-Choose **OpenAI-compatible** and enter your custom base URL + API key. Useful for local servers like LM Studio, vLLM, or text-generation-webui.
+For another compatible service, select **OpenAI-compatible** and enter its root
+URL (before <code>/v1</code>), API key, and model ID.
 
-## Built-in commands
+> AI Companion does not persist API keys to disk. Messages and keys are passed
+> through the local Flask backend to the provider you select.
 
-Type or say any of these directly:
+## Things you can say
 
-| Command | What happens |
-|---------|--------------|
-| `wave`, `hello` | Character waves and smiles |
-| `jump` | Character jumps |
-| `dance` | Character dances |
-| `look left/right/up/down` | Eyes/head look that way |
-| `smile`, `be happy` | Happy expression |
-| `be sad` | Sad expression |
-| `surprised`, `wow` | Surprised expression |
-| `angry` | Angry expression |
-| `sleepy` | Sleepy eyes and expression |
-| `time` | Tells the current time |
-| `date` | Tells today's date |
-| `joke` | Tells a joke |
+| Command | Action |
+|---|---|
+| <code>wave</code>, <code>hello</code> | Waves and smiles |
+| <code>jump</code> | Jumps |
+| <code>dance</code> | Plays a short dance |
+| <code>look left/right/up/down</code> | Changes gaze direction |
+| <code>smile</code>, <code>be happy</code> | Shows a happy expression |
+| <code>be sad</code> | Shows a sad expression |
+| <code>surprised</code>, <code>wow</code> | Shows surprise |
+| <code>angry</code> | Shows an angry expression |
+| <code>sleepy</code> | Looks sleepy |
+| <code>time</code> | Tells the current time |
+| <code>date</code> | Tells today's date |
+| <code>joke</code> | Tells a random joke |
 
-Anything that isn't a command is sent to the chosen AI for a chat reply.
+Anything else is sent to the selected chat backend.
 
 ## Controls
 
-- **🎤 button** — hold to speak (uses your default microphone).
-- **Text box + Send** — type commands or chat messages.
-- **Settings** — change AI backend, API key, model, voice, always-on-top, and upload a photo.
+- **Hold 🎤** to speak when the embedded browser supports Web Speech
+- Use the **text box** to type a command or chat message
+- Open **Settings** to choose a backend, model, voice, photo, or always-on-top
+  mode
+- Move your cursor or touch the window to guide the avatar's gaze
 
-## Project layout
+## Photo companion
 
-```
-ai-companion/
-├── app.py                  Flask backend + pywebview desktop shell
-├── requirements.txt        Python dependencies
-├── run.sh                  macOS/Linux launcher
-├── run.bat                 Windows launcher
-├── LICENSE-Live2D.md       Live2D SDK license
-├── NOTICE-Live2D.md        Live2D attribution notice
-├── static/
-│   ├── index.html          app shell
-│   ├── style.css           UI styling
-│   ├── app.js              Pixi/Live2D avatar, speech, chat, commands
-│   ├── lib/                PixiJS + Live2D display adapter (vendored)
-│   ├── live2d/Haru/        Live2D sample model
-│   └── photos/             Uploaded companion photos
-└── README.md
-```
+Upload a PNG, JPG, JPEG, WebP, or GIF in **Settings** and use it as a faded
+background or a simple 2D companion behind the Live2D avatar.
 
-## Swapping the Live2D avatar
+Uploaded photos stay on your computer under <code>static/photos/</code>. That
+folder is ignored by Git so personal photos are not accidentally committed.
 
-The avatar is loaded in `static/app.js`:
+## Use another Live2D avatar
 
-```js
+The current model is configured in <code>static/app.js</code>:
+
+~~~js
 const MODEL_PATH = 'live2d/Haru/Haru.model3.json';
-```
+~~~
 
-Replace the `static/live2d/Haru/` folder with your own Cubism 4 model and update `MODEL_PATH`. Make sure your model has:
+Replace <code>static/live2d/Haru/</code> with your Cubism 4 model and update
+<code>MODEL_PATH</code>. For the existing interactions, the model should
+ideally provide mouth, eye, idle-motion, physics, and expression parameters.
 
-- `ParamMouthOpenY` for lip-sync
-- `ParamEyeLOpen` / `ParamEyeROpen` for blinking
-- `Idle` motion group for the idle loop
-- Optional expressions named in `*.model3.json`
+## Project structure
 
-Then adjust the expression names in `setStatus()` if needed.
+~~~text
+ai-companion/
+├── app.py                       # Flask backend and pywebview shell
+├── requirements.txt
+├── run.sh                       # macOS/Linux launcher
+├── run.bat                      # Windows launcher
+├── assets/
+│   └── ai-companion-hero.png    # README artwork
+├── docs/
+│   └── index.html               # Static landing page
+└── static/
+    ├── index.html               # App interface
+    ├── style.css
+    ├── app.js                   # Avatar, voice, chat, and commands
+    ├── lib/                     # Vendored browser libraries
+    └── live2d/Haru/             # Live2D sample model
+~~~
 
-## Avatar from your photos
+## Live2D licensing
 
-You can upload any photo in Settings and use it as:
+Live2D Cubism Core and the Haru sample model are distributed under their
+respective Live2D terms. See
+[LICENSE-Live2D.md](LICENSE-Live2D.md) and
+[NOTICE-Live2D.md](NOTICE-Live2D.md) before redistributing the included
+Live2D materials.
 
-- **Background** — a faded backdrop behind the Live2D avatar.
-- **2D companion** — a simple photo character behind the avatar.
+---
 
-**Important:** creating a real animated Live2D model from your photos is not automatic. It requires either:
-
-- Manual rigging in [Live2D Cubism Editor](https://www.live2d.com/download/cubism/)
-- A specialized AI service that converts photos to Live2D/VRM
-
-If you want a photo-based 3D avatar instead, you could swap the frontend to use a VRM/Three.js setup and map a stylized generated portrait onto a simple face mesh.
-
-## Notes
-
-- Lip-sync is approximate because browser text-to-speech does not expose a live audio envelope. For higher fidelity you could integrate a native audio pipeline (e.g. Rhubarb Lip Sync).
-- Voice recognition depends on the browser engine's Web Speech API support. Text input always works as a fallback.
-- API keys are sent from the frontend to the local backend, then to the provider's API. They are never stored on disk.
-
-## Publishing to GitHub
-
-This repo is ready to push. Replace `YOUR_GITHUB_USERNAME` with your GitHub username:
-
-```bash
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/ai-companion.git
-git branch -M main
-git push -u origin main
-```
-
-## Website / landing page
-
-A static landing page is included in `docs/index.html`. To host it at `https://philip-wintrip.nl/WintripSuite`:
-
-1. Push this repo to GitHub.
-2. Enable **GitHub Pages** in the repo settings and set the source to the `docs/` folder.
-3. In your DNS/hosting control panel for `philip-wintrip.nl`, create a CNAME or redirect from `/WintripSuite` to the GitHub Pages URL.
-
-> Note: the AI Companion itself is a **desktop app**; the website is a promotional landing page. The app must be downloaded and run locally on macOS or Pop!_OS.
-
-## Licenses
-
-- Companion code: MIT
-- Live2D Cubism SDK and the Haru sample model: see [LICENSE-Live2D.md](LICENSE-Live2D.md) and [NOTICE-Live2D.md](NOTICE-Live2D.md) (Live2D Proprietary License / Free Material License)
+<p align="center">
+  Part of <a href="https://philip-wintrip.nl/WintripSuite">WintripSuite</a> 💜
+</p>

@@ -1,4 +1,13 @@
 venv/
+.venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .DS_Store
+
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+
+# Photos uploaded through the companion UI
+static/photos/
