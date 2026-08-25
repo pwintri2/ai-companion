@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WintripSuite — AI Companion</title>
+  <style>
+    :root {
+      --bg: #0f1020;
+      --card: #181a2f;
+      --accent: #ff8ac5;
+      --accent-2: #8ad6ff;
+      --text: #f0f0f5;
+      --muted: #a0a0b5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      text-align: center;
+      padding: 80px 20px 40px;
+      background: radial-gradient(circle at 50% 0%, rgba(255,138,197,0.12), transparent 50%);
+    }
+    header img { max-width: 100%; height: auto; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+    h1 { font-size: 48px; margin: 0 0 12px; }
+    p.lead { color: var(--muted); font-size: 20px; max-width: 640px; margin: 0 auto 32px; }
+    .cta {
+      display: inline-flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    a.btn {
+      padding: 14px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    a.btn:hover { transform: translateY(-2px); opacity: 0.9; }
+    .btn-primary { background: var(--accent); color: #1a1a2e; }
+    .btn-secondary { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid rgba(255,255,255,0.15); }
+    main { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    h2 { font-size: 28px; margin-top: 48px; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 32px 0; }
+    .feature {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .feature h3 { margin: 0 0 8px; color: var(--accent-2); }
+    .feature p { margin: 0; color: var(--muted); }
+    code {
+      background: rgba(255,255,255,0.08);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: "SF Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: rgba(0,0,0,0.25);
+      padding: 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    footer { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 14px; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="../assets/banner.svg" alt="AI Companion banner" width="1280" height="320">
+    <h1>WintripSuite — AI Companion</h1>
+    <p class="lead">
+      A real Live2D anime desktop companion for macOS and Pop!_OS.
+      Talk to her, give commands, connect your AI API key, and upload your own photos.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/YOUR_GITHUB_USERNAME/ai-companion">View on GitHub</a>
+      <a class="btn btn-secondary" href="https://philip-wintrip.nl">philip-wintrip.nl</a>
+    </div>
+  </header>
+
+  <main>
+    <h2>Features</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>🎭 Live2D Cubism 4 Avatar</h3>
+        <p>Full-body Haru model with idle motions, physics, blinking, expressions, and lip-sync.</p>
+      </div>
+      <div class="feature">
+        <h3>🎤 Voice & Text Commands</h3>
+        <p>Say "wave", "jump", "dance", "look left", "smile", "time", "joke" and more.</p>
+      </div>
+      <div class="feature">
+        <h3>🤖 Your Choice of AI</h3>
+        <p>Use local Ollama or cloud providers: OpenAI, Anthropic Claude, Google Gemini, or any OpenAI-compatible endpoint.</p>
+      </div>
+      <div class="feature">
+        <h3>🖼️ Photo Companion</h3>
+        <p>Upload a photo to use as a background or 2D companion behind the avatar.</p>
+      </div>
+      <div class="feature">
+        <h3>🖥️ Native Desktop App</h3>
+        <p>Runs as a real window on macOS and Pop!_OS Linux using Python + pywebview.</p>
+      </div>
+      <div class="feature">
+        <h3>🔐 API Key stays local</h3>
+        <p>Your API key is only sent to the local backend, never stored on disk.</p>
+      </div>
+    </div>
+
+    <h2>Quick Start</h2>
+    <pre><code>git clone https://github.com/YOUR_GITHUB_USERNAME/ai-companion.git
+cd ai-companion
+./run.sh</code></pre>
+
+    <h2>Requirements</h2>
+    <ul>
+      <li>Python 3.10+</li>
+      <li>Optionally: <a href="https://ollama.com">Ollama</a> or an API key for OpenAI / Anthropic / Gemini</li>
+    </ul>
+
+    <h2>Notice</h2>
+    <p>
+      This is a <strong>desktop application</strong>, not a browser app.
+      The source code is on GitHub; you run it locally on your Mac or Linux machine.
+    </p>
+  </main>
+
+  <footer>
+    <p>Part of <a href="https://philip-wintrip.nl/WintripSuite">WintripSuite</a> · Built by <a href="https://philip-wintrip.nl">Philip Wintrip</a></p>
+  </footer>
+</body>
+</html>

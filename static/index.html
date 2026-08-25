@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Companion</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Live2D Cubism Core must load before the display adapter -->
+  <script src="lib/live2dcubismcore.min.js"></script>
+  <script src="lib/pixi.min.js"></script>
+  <script src="lib/live2d-display.min.js"></script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <div id="ui">
+    <div id="status-bar">
+      <span id="status-dot"></span>
+      <span id="status-text">Idle</span>
+    </div>
+
+    <div id="chat-history"></div>
+
+    <div id="input-area">
+      <button id="voice-btn" type="button" title="Hold to speak">🎤</button>
+      <input id="text-input" type="text" placeholder="Try: wave, jump, smile, look left, time, or just chat..." autocomplete="off">
+      <button id="send-btn" type="button">Send</button>
+    </div>
+
+    <details id="settings">
+      <summary>Settings</summary>
+
+      <label>
+        AI backend
+        <select id="ai-backend">
+          <option value="demo">Demo responses</option>
+          <option value="ollama">Ollama (local)</option>
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic Claude</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="openai-compatible">OpenAI-compatible</option>
+        </select>
+      </label>
+
+      <label id="api-key-label" class="hidden">
+        API key
+        <input id="api-key" type="password" placeholder="sk-...">
+      </label>
+
+      <label id="base-url-label" class="hidden">
+        Base URL / Ollama URL
+        <input id="base-url" type="url" value="http://localhost:11434">
+      </label>
+
+      <label>
+        Model
+        <input id="ai-model" type="text" value="llama3.2:3b" placeholder="e.g. gpt-4o-mini, claude-3-haiku">
+      </label>
+
+      <label>
+        Voice
+        <select id="voice-select"></select>
+      </label>
+
+      <label>
+        <input id="always-on-top" type="checkbox"> Always on top
+      </label>
+
+      <hr>
+
+      <label>
+        Companion photo
+        <input id="photo-upload" type="file" accept="image/*">
+      </label>
+      <div id="photo-mode-row" class="hidden">
+        <label>
+          Photo mode
+          <select id="photo-mode">
+            <option value="background">Background</option>
+            <option value="companion">2D companion</option>
+          </select>
+        </label>
+        <button id="clear-photo" type="button">Clear photo</button>
+      </div>
+      <p class="hint">Tip: a real Live2D model from photos requires rigging in Live2D Cubism Editor or a specialized AI service.</p>
+    </details>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
